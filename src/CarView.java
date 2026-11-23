@@ -25,9 +25,13 @@ public class CarView extends JFrame {
     JPanel controlPanel = new JPanel();
 
     JPanel gasPanel = new JPanel();
+    JPanel brakePanel = new JPanel();
     JSpinner gasSpinner;
+    JSpinner brakeSpinner;
     int gasAmount = 50;
+    int brakeAmount = 0; //added
     JLabel gasLabel = new JLabel("Amount of gas");
+    JLabel brakeLabel = new JLabel("Amount of brake");
 
     JButton gasButton = new JButton("Gas");
     JButton brakeButton = new JButton("Brake");
@@ -70,6 +74,22 @@ public class CarView extends JFrame {
 
         this.add(gasPanel);
 
+        SpinnerModel spinnerModelBrake =
+                new SpinnerNumberModel(brakeAmount, //initial value
+                        0, //min
+                        100, //max
+                        1);//step
+        brakeSpinner = new JSpinner(spinnerModelBrake);
+        brakeSpinner.addChangeListener(e -> {
+            brakeAmount = (int) ((JSpinner)e.getSource()).getValue();
+        });
+
+        brakePanel.setLayout(new BorderLayout());
+        brakePanel.add(brakeLabel, BorderLayout.PAGE_START);
+        brakePanel.add(brakeSpinner, BorderLayout.PAGE_END);
+
+        this.add(brakePanel);
+
         controlPanel.setLayout(new GridLayout(2,4));
 
         controlPanel.add(gasButton, 0);
@@ -98,6 +118,28 @@ public class CarView extends JFrame {
         gasButton.addActionListener(e -> {
             carC.gas(gasAmount);
         });
+
+        brakeButton.addActionListener(e -> {
+            carC.brake(brakeAmount);
+        });
+
+        leftButton.addActionListener(e -> {
+            carC.turnLeft();
+        });
+
+        rightButton.addActionListener(e -> {
+            carC.turnRight();
+        });
+
+        stopButton.addActionListener(e -> {
+            carC.stopCar();
+        });
+
+        startButton.addActionListener(e -> {
+            carC.startCar();
+        });
+
+
 
         // Make the panel layout more compact
         this.pack();

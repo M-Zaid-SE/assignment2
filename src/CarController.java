@@ -30,26 +30,61 @@ public class CarController {
      */
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            /*
+
             for (Car car : cars) {
                 car.move();
-                int x = (int) Math.round(car.getPosition().getX());
-                int y = (int) Math.round(car.getPosition().getY());
+                int x = (int) Math.round(car.getX_coordinate());
+                if(x > 700 || x < 0){stopCar(); turnLeft(); turnLeft(); startCar();}
+                int y = (int) Math.round(car.getY_coordinate());
+                if(y > 500 || y < 0){stopCar(); turnLeft(); turnLeft(); startCar();}
+
                 frame.drawPanel.moveit(x, y);
                 // repaint() calls the paintComponent method of the panel
                 frame.drawPanel.revalidate();
                 frame.drawPanel.repaint();
             }
-             */
+
+
         }
     }
 
     void gas(int amount) {
-        /* TODO adapt to your needs
+
         double gas = ((double) amount) / 100;
         for (Car car : cars) {
             car.gas(gas);
         }
-        */
+
+    }
+
+    void brake(int amount){
+        double brake = ((double) amount) / 100;
+        for (Car car : cars) {
+            car.brake(brake);
+        }
+    }
+
+    void turnLeft(){
+        for (Car car : cars) {
+            car.turnRight();
+        }
+    }
+
+    void turnRight(){
+        for (Car car : cars) {
+            car.turnLeft();
+        }
+    }
+
+    void stopCar(){
+        for (Car car : cars) {
+            car.stopEngine();
+        }
+    }
+
+    void startCar(){
+        for (Car car : cars) {
+            car.startEngine();
+        }
     }
 }
