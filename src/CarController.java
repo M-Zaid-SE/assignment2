@@ -30,22 +30,27 @@ public class CarController {
      */
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-
-            for (Car car : cars) {
+            for(int i = 0; i < cars.size(); i++) {
+                Car car = cars.get(i);
                 car.move();
-                int x = (int) Math.round(car.getX_coordinate());
-                if(x > 700 || x < 0){stopCar(); turnLeft(); turnLeft(); startCar();}
-                int y = (int) Math.round(car.getY_coordinate());
-                if(y > 500 || y < 0){stopCar(); turnLeft(); turnLeft(); startCar();}
-
-                frame.drawPanel.moveit(x, y);
-                // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
+                int x = Math.round(car.getX_coordinate());
+                int y = Math.round(car.getY_coordinate());
+                if (x > 700 || x < 0 || y > 500 || y < 0) {
+                    car.stopEngine();
+                    car.turnLeft();
+                    car.turnLeft();
+                    car.startEngine();
+                }
+                frame.drawPanel.moveit(i, x, y);
             }
-
-
+            frame.drawPanel.repaint();
         }
+    }
+
+    void registerCars() {
+        for (Car car : cars) {
+            if (car instanceof Saab95) frame.drawPanel.addCar(frame.drawPanel.saabImage);
+            else frame.drawPanel.addCar(frame.drawPanel.volvoImage);    }
     }
 
     void gas(int amount) {
@@ -87,4 +92,16 @@ public class CarController {
             car.startEngine();
         }
     }
-}
+
+    void turboOn() {
+        for (Car car : cars) {
+            car.setTurboOn();
+        }
+    }
+    void turboOff() {
+       for (Car car : cars) {
+           car.setTurboOff();
+            }
+        }
+    }
+

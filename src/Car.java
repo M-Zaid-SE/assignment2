@@ -10,6 +10,8 @@ public abstract class Car implements Movable{
     public double currentSpeed;
     public Color color;
     public String modelName;
+    public boolean hasTurbo;
+    public boolean turboOn;
 
     public Car(int nrDoors, int enginePower, Color color, String modelName) {
         this.nrDoors = nrDoors;
@@ -47,6 +49,13 @@ public abstract class Car implements Movable{
         return this.y_coordinate;
     }
 
+    public void setTurboOn() {
+        if(hasTurbo) { turboOn = true; }
+    }
+
+    public void setTurboOff() {
+        if(hasTurbo) { turboOn = false; }
+    }
 
     public void setColor(Color clr) {
         color = clr;

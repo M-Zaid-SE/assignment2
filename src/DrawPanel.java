@@ -1,6 +1,7 @@
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.ArrayList;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
@@ -11,16 +12,18 @@ public class DrawPanel extends JPanel {
     BufferedImage volvoImage;
     BufferedImage saabImage;
     // To keep track of a single car's position
-    Point volvoPoint = new Point();
-    Point saabPoint = new Point();
+    ArrayList<Point> points = new ArrayList<>();
+    ArrayList<BufferedImage> images = new ArrayList<>();
 
     // TODO: Make this general for all cars
-    void moveit(int x, int y) {
-        volvoPoint.x = x;
-        volvoPoint.y = y;
-        saabPoint.x = x+300;
-        saabPoint.y = y;
+    void addCar(BufferedImage image) {
+        points.add(new Point());
+        images.add(image);
+    }
 
+    void moveit(int index, int x, int y) {
+        points.get(index).x = x;
+        points.get(index).y = y;
     }
 
     // Initializes the panel and reads the images
@@ -46,7 +49,8 @@ public class DrawPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(volvoImage, volvoPoint.x, volvoPoint.y, null); // see javadoc for more info on the parameters
-        g.drawImage(saabImage, saabPoint.x, saabPoint.y, null);
+        for (int i = 0; i < points.size(); i++) {
+            g.drawImage(images.get(i), points.get(i).x, points.get(i).y, null);
+        }
     }
 }
